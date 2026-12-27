@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madrasa Islamia Arabia Altaful Uloom</title>
+<meta name="description" content="A three-dimensional multi-section website for Madrasa Islamia Arabia Altaful Uloom in Khiwai, Meerut. Admissions, courses, books, donations, finance, gallery, videos, certificates and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=Source+Sans+3:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: a dark emerald night with warm gold light. No crowded menu bar: the
+   header holds only the logo and a Home button. Every section is a separate
+   3D tile on the home hub, and every page ends with its own tile row, so the
+   buttons sit in different places on the page. Serif display, sans body. */
+:root {
+  --bg: #07130f;
+  --bg-2: #0d2019;
+  --glass: rgba(255,255,255,.06);
+  --glass-line: rgba(255,255,255,.12);
+  --ink: #eef3ef;
+  --muted: #a9bbb1;
+  --gold: #e6bd62;
+  --gold-soft: #f6dc98;
+  --emerald: #3fbf93;
+  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; }
+body {
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(63,191,147,.22), transparent 60%),
+    radial-gradient(900px 600px at -10% 30%, rgba(230,189,98,.12), transparent 60%),
+    linear-gradient(180deg, var(--bg), var(--bg-2) 60%, var(--bg));
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  overflow-x: hidden;
+}
+a { color: var(--gold-soft); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [contenteditable]:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; width: 100%; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.15; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.9rem); font-weight: 700; letter-spacing: -.01em; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 700; }
+h3 { font-size: 1.3rem; font-weight: 600; }
+p { margin: 0 0 1em; max-width: 64ch; }
+.eyebrow {
+  display: inline-block; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); font-weight: 700; margin-bottom: .9rem;
+  padding: 6px 12px; border: 1px solid rgba(230,189,98,.35); border-radius: 999px;
+  background: rgba(230,189,98,.08);
+}
+.urdu { font-family: var(--urdu); direction: rtl; line-height: 1.9; }
+.ph { color: var(--muted); font-style: italic; }
+.muted { color: var(--muted); }
+
+/* header: logo and Home only */
+header.top {
+  position: sticky; top: 0; z-index: 10;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background: rgba(7,19,15,.7);
+  border-bottom: 1px solid var(--glass-line);
+}
+header.top .bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 12px; padding-bottom: 12px; }
+.logo { display: flex; align-items: center; flex-shrink: 0; background: #f7f5ef; border-radius: 12px; padding: 6px 12px; border: 0; cursor: pointer; }
+.logo img { height: 44px; width: auto; display: block; }
+.home-btn {
+  background: var(--glass); border: 1px solid var(--glass-line); color: var(--ink); font: inherit; font-weight: 600;
+  padding: 9px 18px; border-radius: 999px; cursor: pointer;
+}
+.home-btn:hover { border-color: rgba(230,189,98,.5); }
+
+/* views */
+main { flex: 1; }
+.view { padding: 64px 0 40px; animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.page-head { margin-bottom: 40px; max-width: 720px; }
+.page-head p { color: var(--muted); }
+.banner {
+  position: relative; border-radius: 24px; overflow: hidden; min-height: 300px;
+  display: flex; align-items: flex-end; margin-bottom: 48px; border: 1px solid var(--glass-line);
+  box-shadow: 0 40px 80px -40px rgba(0,0,0,.9);
+}
+.banner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,19,15,.15), rgba(7,19,15,.92)); }
+.banner .copy { position: relative; z-index: 1; padding: 34px; }
+.banner p { color: #d9e6dd; }
+
+/* home hero */
+.hero { position: relative; overflow: hidden; border-radius: 28px; border: 1px solid var(--glass-line); margin-bottom: 56px; }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, rgba(7,19,15,.96) 25%, rgba(7,19,15,.45)); }
+.hero .inner { position: relative; z-index: 1; padding: 80px 40px; display: grid; gap: 48px; grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 900px) { .hero .inner { grid-template-columns: 1.1fr .9fr; } }
+.hero p.lead { font-size: 1.2rem; color: #cfdcd4; max-width: 54ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn {
+  display: inline-block; padding: 13px 24px; border-radius: 12px; font: inherit; font-weight: 700;
+  text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.btn.primary { background: linear-gradient(135deg, var(--gold-soft), var(--gold)); color: #201a0a; box-shadow: 0 12px 30px -10px rgba(230,189,98,.6); }
+.btn.glass { background: var(--glass); border-color: var(--glass-line); color: var(--ink); }
+.btn:hover { transform: translateY(-2px); }
+.btn:disabled { opacity: .5; cursor: wait; transform: none; }
+
+/* 3D stage */
+.stage { position: relative; height: 380px; perspective: 1400px; display: grid; place-items: center; transition: transform .5s ease; }
+.stage .orb {
+  position: absolute; width: 340px; height: 340px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(63,191,147,.35), transparent 65%);
+  filter: blur(10px); animation: breathe 9s ease-in-out infinite;
+}
+@keyframes breathe { 0%,100% { transform: scale(1); opacity: .8 } 50% { transform: scale(1.08); opacity: 1 } }
+.book {
+  position: absolute; width: 160px; aspect-ratio: 2 / 3;
+  transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.7,.2,1);
+  animation: float 7s ease-in-out infinite;
+}
+.book img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  border-radius: 6px 10px 10px 6px;
+  box-shadow: inset 6px 0 10px -6px rgba(0,0,0,.6), 0 30px 50px -20px rgba(0,0,0,.8);
+  backface-visibility: hidden;
+}
+.book::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 22px;
+  transform: translateX(-11px) rotateY(-90deg); transform-origin: right center;
+  background: linear-gradient(90deg, #0b1f18, #173a2e 50%, #0b1f18); border-radius: 3px 0 0 3px;
+}
+.book.b1 { left: 2%;  top: 40px;  transform: rotateY(24deg) rotateX(4deg) translateZ(-40px); animation-delay: -1s; }
+.book.b2 { left: 34%; top: 0;     transform: rotateY(-6deg) translateZ(40px); animation-delay: -3s; z-index: 2; }
+.book.b3 { right: 2%; top: 60px;  transform: rotateY(-24deg) rotateX(4deg) translateZ(-40px); animation-delay: -5s; }
+@keyframes float { 0%,100% { translate: 0 0 } 50% { translate: 0 -12px } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* 3D tiles: each section is its own tile, placed at its own angle and depth */
+.tile {
+  position: relative; display: block; width: 100%; text-align: left; font: inherit; color: var(--ink);
+  cursor: pointer; padding: 26px 26px 30px; border-radius: 22px; min-height: 180px;
+  border: 1px solid var(--glass-line);
+  background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.1);
+  transform-style: preserve-3d;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .55s ease, border-color .3s ease;
+}
+.tile::after {
+  content: ""; position: absolute; inset: 0; border-radius: 22px; pointer-events: none;
+  background: radial-gradient(circle at 100% 0%, rgba(230,189,98,.16), transparent 55%);
+}
+.tile .n { font-family: var(--display); font-size: 2.6rem; font-weight: 700; color: var(--gold); line-height: 1; }
+.tile h3 { margin: 18px 0 6px; color: var(--ink); }
+.tile p { color: var(--muted); margin: 0; font-size: .95rem; max-width: none; }
+.tile .arrow { position: absolute; right: 24px; bottom: 22px; color: var(--gold-soft); font-weight: 700; }
+.tile:hover, .tile:focus-visible {
+  transform: translateZ(46px) rotateX(7deg) rotateY(-7deg);
+  border-color: rgba(230,189,98,.55);
+  box-shadow: 0 50px 90px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(230,189,98,.3);
+}
+.hub { display: grid; gap: 30px 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); perspective: 1400px; margin-bottom: 24px; }
+.hub .tile { animation: float 8s ease-in-out infinite; }
+.hub .tile:nth-child(3n+1) { transform: rotateY(9deg) rotateX(-4deg); }
+.hub .tile:nth-child(3n+2) { transform: translateY(26px) translateZ(-20px); }
+.hub .tile:nth-child(3n) { transform: rotateY(-9deg) rotateX(4deg); }
+.hub .tile:nth-child(odd) { animation-delay: -2s; }
+.hub .tile:nth-child(4n) { animation-delay: -5s; }
+.hub .tile:hover, .hub .tile:focus-visible { animation-play-state: paused; }
+
+/* each page ends with its own row of tiles */
+.next-row { display: grid; gap: 24px; grid-template-columns: 1fr; margin-top: 80px; perspective: 1200px; }
+@media (min-width: 640px) { .next-row { grid-template-columns: 1fr 1fr; } }
+.next-row .tile:first-child { transform: rotateY(6deg); }
+.next-row .tile:last-child { transform: rotateY(-6deg); }
+.next-row .tile { min-height: 130px; }
+
+/* stats and cards */
+.stats { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 64px; }
+.stat { padding: 22px; border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-line); }
+.stat b { display: block; font-family: var(--display); font-size: 1.8rem; color: var(--gold-soft); line-height: 1.1; }
+.stat span { color: var(--muted); font-size: .92rem; }
+.glass-card {
+  background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  border: 1px solid var(--glass-line);
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 24px 60px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08);
+  transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease;
+  transform-style: preserve-3d; margin: 0;
+}
+.glass-card:hover { transform: translateY(-6px) rotateX(3deg); box-shadow: 0 40px 80px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(230,189,98,.25); }
+.grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.split { display: grid; gap: 40px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 860px) { .split { grid-template-columns: 1.1fr .9fr; } }
+.stack { display: grid; gap: 28px; }
+.card-link { text-decoration: none; color: inherit; display: block; }
+.card-link h3 { color: var(--ink); }
+.card-link .go { color: var(--gold-soft); font-weight: 600; font-size: .95rem; }
+.tag { color: var(--muted); font-size: .9rem; margin-bottom: .3em; }
+.num { font-family: var(--display); font-size: 2.2rem; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 14px; }
+
+/* books */
+.book-card { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 620px) { .book-card { grid-template-columns: 170px 1fr; align-items: start; } }
+.cover-3d { perspective: 900px; }
+.cover-3d img {
+  width: 100%; max-width: 170px; aspect-ratio: 2/3; object-fit: cover; display: block;
+  border-radius: 6px 12px 12px 6px; transform: rotateY(-14deg); transform-origin: left center;
+  box-shadow: 18px 22px 40px -14px rgba(0,0,0,.85), inset 5px 0 8px -4px rgba(0,0,0,.6);
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.glass-card:hover .cover-3d img { transform: rotateY(-4deg) translateX(4px); }
+.parts { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.parts a {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 11px 14px; border-radius: 12px; text-decoration: none; color: var(--ink);
+  background: rgba(255,255,255,.05); border: 1px solid var(--glass-line);
+  transition: background .25s ease, transform .25s ease, border-color .25s ease;
+}
+.parts a:hover { background: rgba(230,189,98,.14); border-color: rgba(230,189,98,.5); transform: translateX(3px); }
+.parts a small { color: var(--muted); font-size: .85rem; }
+
+/* photos and documents */
+.photo { padding: 12px; }
+.photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 14px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.85); }
+.photo figcaption { color: var(--muted); font-size: .92rem; padding: 12px 6px 4px; }
+.doc { padding: 14px; }
+.doc img { width: 100%; display: block; border-radius: 14px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.85); }
+.doc figcaption { color: var(--muted); font-size: .92rem; padding: 12px 6px 4px; }
+.cert img { width: 100%; display: block; border-radius: 12px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.85); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.cert:hover img { transform: rotateX(4deg) translateY(-4px); }
+.cert a { display: block; }
+.cert figcaption h3 { margin: 16px 0 0; font-size: 1.1rem; }
+
+/* lists */
+.facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.facts li { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--glass-line); }
+.facts li:last-child { border-bottom: 0; }
+.facts b { color: var(--muted); font-weight: 600; }
+@media (max-width: 520px) { .facts li { grid-template-columns: 1fr; gap: 2px; } }
+.depts { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.depts li { padding: 18px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--glass-line); }
+.depts strong { display: block; font-family: var(--display); font-size: 1.1rem; }
+.depts span { color: var(--muted); font-size: .92rem; }
+.depts .ur { display: block; font-family: var(--urdu); direction: rtl; font-size: 1.15rem; color: var(--gold-soft); line-height: 1.9; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--glass-line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: .92rem; }
+td.num, th.num { text-align: right; }
+tr.total td { font-weight: 700; color: var(--gold-soft); border-bottom: 0; padding-top: 16px; }
+.table-wrap { overflow-x: auto; }
+.money { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 22px; }
+.money div { padding: 18px; border-radius: 16px; background: rgba(230,189,98,.08); border: 1px solid rgba(230,189,98,.3); }
+.money b { display: block; font-family: var(--display); font-size: 1.5rem; color: var(--gold-soft); font-variant-numeric: tabular-nums; }
+.money span { color: var(--muted); font-size: .9rem; }
+
+/* steps */
+ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 14px; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+ol.steps li::before {
+  content: counter(s); width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--emerald), #1d7a5d); color: #04150f; font-weight: 700;
+  box-shadow: 0 10px 20px -10px rgba(63,191,147,.8);
+}
+.notice { border-left: 4px solid var(--gold); padding: 16px 20px; border-radius: 12px; background: rgba(230,189,98,.1); margin-top: 24px; }
+.notice strong { display: block; margin-bottom: 4px; }
+
+/* forms */
+.form { display: grid; gap: 14px; }
+.form label { display: grid; gap: 6px; font-size: .95rem; color: var(--muted); }
+.form input, .form select, .form textarea {
+  font: inherit; color: var(--ink); background: rgba(0,0,0,.25);
+  border: 1px solid var(--glass-line); border-radius: 10px; padding: 10px 12px; width: 100%;
+}
+.form select option { background: var(--bg-2); color: var(--ink); }
+.form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--gold); outline-offset: 0; }
+.form .msg { font-size: .95rem; min-height: 1.4em; margin: 0; }
+.row-inputs { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 620px) { .row-inputs { grid-template-columns: 1fr 1fr; } }
+select.status, input.notes { font: inherit; color: var(--ink); background: rgba(0,0,0,.25); border: 1px solid var(--glass-line); border-radius: 8px; padding: 6px 8px; }
+input.notes { width: 180px; }
+
+/* bank */
+.bank { display: grid; margin: 0; }
+.bank div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--glass-line); }
+.bank div:last-child { border-bottom: 0; }
+.bank dt { color: var(--muted); }
+.bank dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; word-break: break-word; }
+
+/* notices */
+ul.news { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+ul.news li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 18px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--glass-line); }
+ul.news time { color: var(--gold-soft); font-weight: 700; font-size: .92rem; }
+ul.news strong { display: block; }
+ul.news span { color: var(--muted); }
+@media (max-width: 520px) { ul.news li { grid-template-columns: 1fr; } .bank div { grid-template-columns: 1fr; gap: 2px; } .hero .inner { padding: 56px 24px; } }
+
+/* slideshow */
+.slideshow { position: relative; height: 460px; border-radius: 24px; overflow: hidden; margin-bottom: 64px; border: 1px solid var(--glass-line); box-shadow: 0 40px 80px -40px rgba(0,0,0,.9); background: var(--bg-2); }
+.slideshow:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.slide { position: absolute; inset: 0; margin: 0; opacity: 0; transform: scale(1.05); transition: opacity .9s ease, transform 1.4s ease; }
+.slide.is-active { opacity: 1; transform: none; }
+.slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(7,19,15,.85)); }
+.slide figcaption { position: absolute; left: 24px; bottom: 24px; z-index: 1; padding: 8px 16px; border-radius: 999px; background: rgba(7,19,15,.7); border: 1px solid var(--glass-line); color: var(--ink); font-size: .95rem; }
+.sl-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--glass-line); background: rgba(7,19,15,.6); color: var(--ink); font-size: 1.8rem; line-height: 1; cursor: pointer; }
+.sl-btn:hover { border-color: rgba(230,189,98,.6); }
+.sl-btn.prev { left: 16px; }
+.sl-btn.next { right: 16px; }
+.dots { position: absolute; right: 24px; bottom: 28px; z-index: 2; display: flex; gap: 8px; }
+.dots button { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,.4); cursor: pointer; }
+.dots button[aria-current="true"] { background: var(--gold); }
+@media (max-width: 620px) { .slideshow { height: 320px; } }
+
+/* round 3D badge logo */
+.logo { background: none; padding: 0; border-radius: 50%; }
+.badge { position: relative; width: 10em; height: 10em; border-radius: 50%; padding: .45em; font-size: 16px; display: grid; place-items: center; background: conic-gradient(from 200deg, #f6dc98, #b68a2e, #fbeeb9, #8a6420, #f6dc98); box-shadow: 0 30px 60px -20px rgba(0,0,0,.9), inset 0 -.4em .8em rgba(0,0,0,.35); transform-style: preserve-3d; animation: coin 9s ease-in-out infinite; }
+@keyframes coin { 0%,100% { transform: rotateX(14deg) rotateY(-16deg); } 50% { transform: rotateX(4deg) rotateY(16deg); } }
+.badge-disc { width: 100%; height: 100%; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .25em; color: #f6f0dc; background: radial-gradient(circle at 30% 22%, #22694f, #0d2019 72%); box-shadow: inset 0 0 0 .18em rgba(246,220,152,.55), inset 0 .9em 1.4em rgba(255,255,255,.08); transform: translateZ(18px); }
+.b-en { font-family: var(--display); font-size: .5em; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #f6dc98; line-height: 1.2; }
+.b-ur { font-family: var(--urdu); font-size: 1.55em; line-height: 1.4; direction: rtl; color: #fff8e3; }
+.b-name { font-family: var(--display); font-size: .78em; font-weight: 700; color: #fff8e3; }
+.b-hi { font-family: 'Noto Sans Devanagari', sans-serif; font-size: .7em; color: #f6dc98; }
+.badge.big { font-size: 26px; margin: 0 auto; }
+.badge.sm { font-size: 12px; animation: none; transform: none; box-shadow: 0 6px 16px rgba(0,0,0,.6); }
+.badge.sm .b-en, .badge.sm .b-name, .badge.sm .b-hi { display: none; }
+.badge.sm .b-ur { font-size: 1em; }
+@media (max-width: 620px) { .badge.big { font-size: 20px; } }
+
+/* donation types */
+.donate-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); perspective: 1200px; }
+.dcard { padding: 22px; border-radius: 18px; background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.02)); border: 1px solid var(--glass-line); box-shadow: 0 24px 50px -30px rgba(0,0,0,.8); transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease; }
+.dcard:hover { transform: translateZ(30px) rotateX(5deg); box-shadow: 0 40px 70px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(230,189,98,.3); }
+.dcard h3 { margin: 10px 0 2px; font-size: 1.2rem; }
+.dcard p { color: var(--muted); font-size: .95rem; margin: 8px 0 0; max-width: none; }
+.dn { font-family: var(--display); color: var(--gold); font-weight: 700; }
+.dur { font-family: var(--urdu); direction: rtl; display: block; color: var(--gold-soft); font-size: 1.1rem; }
+
+/* donation folders and assistant */
+.dcard { cursor: pointer; }
+.dcard:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.close { float: right; margin: 14px 14px 0 0; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--glass-line); background: var(--glass); color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.close:hover { background: rgba(230,189,98,.2); }
+.folder { width: min(720px, 94vw); max-height: 90vh; padding: 0; overflow: auto; border: 1px solid var(--glass-line); border-radius: 22px; background: var(--bg-2); color: var(--ink); box-shadow: 0 40px 100px -20px rgba(0,0,0,.9); }
+.folder::backdrop { background: rgba(3,10,8,.7); backdrop-filter: blur(6px); }
+.fbody { padding: 30px 30px 34px; }
+.fbody h2 { margin-top: 6px; }
+.fbody ol { padding-left: 1.2em; margin: 0 0 18px; }
+.fbody li { margin-bottom: .5em; }
+.ai-fab { position: fixed; left: 18px; bottom: 18px; z-index: 20; padding: 12px 18px; border-radius: 999px; border: 0; background: linear-gradient(135deg, var(--emerald), #1d7a5d); color: #04150f; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 16px 32px -12px rgba(0,0,0,.8); }
+.ai-panel { position: fixed; left: 18px; bottom: 76px; z-index: 21; width: min(380px, calc(100vw - 36px)); max-height: 62vh; display: grid; grid-template-rows: auto 1fr auto auto; gap: 10px; padding: 16px; border-radius: 20px; background: var(--bg-2); border: 1px solid var(--glass-line); box-shadow: 0 30px 60px -20px rgba(0,0,0,.9); }
+.ai-head { display: flex; justify-content: space-between; align-items: center; }
+.ai-log { overflow-y: auto; display: grid; gap: 10px; align-content: start; min-height: 120px; }
+.bubble { padding: 10px 13px; border-radius: 14px; font-size: .95rem; white-space: pre-wrap; max-width: 92%; margin: 0; }
+.bubble.me { justify-self: end; background: rgba(230,189,98,.15); }
+.bubble.bot { justify-self: start; background: rgba(255,255,255,.06); border: 1px solid var(--glass-line); }
+.ai-form { display: flex; gap: 8px; }
+.ai-form input { flex: 1; min-width: 0; font: inherit; color: var(--ink); background: rgba(0,0,0,.25); border: 1px solid var(--glass-line); border-radius: 10px; padding: 10px 12px; }
+.ai-form input:focus { outline: 2px solid var(--gold); outline-offset: 0; }
+
+/* assistant microphone */
+.ai-mic { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--glass-line); background: var(--glass); color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+.ai-mic[aria-pressed="true"] { background: #e5484d; border-color: transparent; color: #fff; animation: micpulse 1.2s ease-in-out infinite; }
+@keyframes micpulse { 0%,100% { box-shadow: 0 0 0 0 rgba(229,72,77,.5); } 50% { box-shadow: 0 0 0 8px rgba(229,72,77,0); } }
+@media (prefers-reduced-motion: reduce) { .ai-mic[aria-pressed="true"] { animation: none; } }
+
+/* language, quick actions, WhatsApp */
+.lang { display: flex; gap: 4px; }
+.lang-btn { background: none; border: 1px solid var(--glass-line); color: var(--muted); font: inherit; font-size: .85rem; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+.lang-btn[aria-pressed="true"] { background: linear-gradient(135deg, var(--gold-soft), var(--gold)); color: #201a0a; border-color: transparent; font-weight: 700; }
+html[dir="rtl"] .header-bar, html[dir="rtl"] .bar { direction: rtl; }
+.quick { display: flex; flex-wrap: wrap; gap: 12px; margin: -24px 0 56px; }
+.btn.wa { background: #25d366; color: #04150f; box-shadow: 0 12px 30px -10px rgba(37,211,102,.6); }
+.wa-fab { position: fixed; right: 18px; bottom: 84px; z-index: 20; padding: 12px 18px; border-radius: 999px; background: #25d366; color: #04150f; font-weight: 700; text-decoration: none; box-shadow: 0 16px 32px -12px rgba(0,0,0,.8); }
+
+/* editor mode */
+[data-edit] { border-radius: 4px; transition: background .2s ease, box-shadow .2s ease; }
+body.editing [data-edit] { outline: 1px dashed rgba(230,189,98,.55); outline-offset: 3px; cursor: text; }
+body.editing [data-edit]:focus { outline: 2px solid var(--gold); background: rgba(230,189,98,.08); }
+body.editing [data-edit].saved { box-shadow: 0 0 0 3px rgba(63,191,147,.5); }
+#admin-bar {
+  position: fixed; right: 18px; bottom: 18px; z-index: 20; display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px 10px 16px; border-radius: 999px; background: rgba(7,19,15,.92);
+  border: 1px solid var(--glass-line); box-shadow: 0 20px 40px -12px rgba(0,0,0,.8); font-size: .92rem;
+}
+#admin-bar .btn { padding: 9px 16px; font-size: .95rem; }
+
+/* contact */
+address { font-style: normal; }
+address p { margin-bottom: .5em; }
+footer { padding: 36px 0; border-top: 1px solid var(--glass-line); color: var(--muted); font-size: .92rem; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <button type="button" class="logo" data-go="home" aria-label="Go to home">
+      <div class='badge sm' role='img' aria-label='Madrasa Islamia Arabia Altaful Uloom'><div class='badge-disc'><span class='b-en'>Madrasa Islamia Arabia</span><span class='b-ur'>الطاف العلوم</span><span class='b-name'>Altaful Uloom</span><span class='b-hi'>अल्ताफ़ुल उलूम</span></div></div>
+    </button>
+    <div class="lang" role="group" aria-label="Language"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button><button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिंदी</button><button type="button" class="lang-btn" data-lang="ur" aria-pressed="false">اردو</button></div>
+    <button type="button" class="home-btn" data-go="home" data-i18n="home">Home</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section class="view wrap" id="v-home" data-view>
+    <div class="hero">
+      <img src="assets/mosque.jpg" alt="">
+      <div class="inner">
+        <div>
+          <p class="eyebrow">Khiwai, Tehsil Sardhana, Meerut</p>
+          <h1 data-edit="hero-title">Madrasa Islamia Arabia Altaful Uloom</h1>
+          <p class="urdu" style="font-size:1.6rem; color: var(--gold-soft); margin: 0 0 18px">مدرسہ اسلامیہ عربیہ الطاف العلوم</p>
+          <p class="lead" data-edit="hero-lead">An Arabic madrasa near Meerut, founded in 1947 in memory of Hazrat Maulana Siddiq Sahab. Students study the Qur’an, Hifz, Qirat and Arabic, and have a hostel, a library and a computer section.</p>
+        </div>
+        <div class="stage" aria-hidden="true">
+          <div class='badge big' role='img' aria-label='Madrasa Islamia Arabia Altaful Uloom logo'><div class='badge-disc'><span class='b-en'>Madrasa Islamia Arabia</span><span class='b-ur'>الطاف العلوم</span><span class='b-name'>Altaful Uloom</span><span class='b-hi'>अल्ताफ़ुल उलूम</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick">
+      <a class="btn primary" href="tel:+919997157052" data-i18n="call">Call for Admission</a>
+      <a class="btn wa" href="https://wa.me/919639919194" target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp</a>
+      <button type="button" class="btn glass" data-go="courses" data-i18n="courses_btn">View courses</button>
+      <button type="button" class="btn glass" data-go="donate" data-i18n="donate_btn">Donate</button>
+    </div>
+
+    <div class="slideshow" data-slides tabindex="0" aria-roledescription="carousel" aria-label="Photos of the madrasa">
+      <div class="slides">
+        <figure class="slide is-active"><img src="assets/mosque.jpg" alt="The madrasa masjid"><figcaption>The masjid</figcaption></figure>
+        <figure class="slide"><img src="assets/main-building.jpg" alt="The madrasa main building"><figcaption>The main building</figcaption></figure>
+        <figure class="slide"><img src="assets/courtyard.jpg" alt="The courtyard and arches"><figcaption>The courtyard and arches</figcaption></figure>
+      </div>
+      <button type="button" class="sl-btn prev" aria-label="Previous photo">‹</button>
+      <button type="button" class="sl-btn next" aria-label="Next photo">›</button>
+      <div class="dots">
+        <button type="button" aria-label="Photo 1" aria-current="true"></button>
+        <button type="button" aria-label="Photo 2" aria-current="false"></button>
+        <button type="button" aria-label="Photo 3" aria-current="false"></button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>1947</b><span>Founded (1367 AH)</span></div>
+      <div class="stat"><b>10 bigha</b><span>Campus with masjid and hostel</span></div>
+      <div class="stat"><b>6</b><span>Courses, Primary to Arabic Panjum</span></div>
+      <div class="stat"><b>3</b><span>Books available as PDF</span></div>
+    </div>
+
+    <div class="page-head">
+      <p class="eyebrow" data-i18n="explore">Explore</p>
+      <h2 data-i18n="choose">Choose a section</h2>
+    </div>
+    <div class="hub">
+      <button type="button" class="tile" data-go="about"><span class="n">01</span><h3>About us</h3><p>History, founding and campus.</p><span class="arrow">→</span></button>
+      <button type="button" class="tile" data-go="courses"><span class="n">02</span><h3>Courses</h3><p>Nazra, Hifz, Qirat, Arabic and more.</p><span class="arrow">→</span></button>
+      <button type="button" class="tile" data-go="books"><span class="n">03</span><h3>Books</h3><p>Tazkira, Shajra and Ganjina in PDF.</p><span class="arrow">→</span></button>
+      <button type="button" class="tile" data-go="departments"><span class="n">04</span><h3>Departments</h3><p>The fifteen departments (شعبہ جات).</p><span class="arrow">→</span></button>
+      <button type="button" class="tile" data-go="admissions"><span class="n">05</span><h3>Admissions</h3><p>How to join, dates and fees.</p><span class="arrow">→</span></button>
+      <button type="button" class="tile" data-go="finance"><span class="n">06</span><h3>Finance</h3><p>Income and expenditure report.</p><span class="arrow">→</span></button>
+      <button type="button" class="tile" data-go="donate"><span class="n">07</span><h3>Donate</h3><p>Bank details and how to give.</p><span class="arrow">→</span></button>
+      <button type="button" class="tile" data-go="gallery"><span class="n">08</span><h3>Gallery</h3><p>Photos of the campus.</p><span class="arrow">→</span></button>
+      <button type="button" class="tile" data-go="videos"><span class="n">09</span><h3>Videos</h3><p>Watch on YouTube.</p><span class="arrow">→</span></button>
+      <button type="button" class="tile" data-go="certificates"><span class="n">10</span><h3>Certificates</h3><p>Official certificates of the madrasa.</p><span class="arrow">→</span></button>
+      <button type="button" class="tile" data-go="contact"><span class="n">11</span><h3>Contact</h3><p>Phone numbers, email and address.</p><span class="arrow">→</span></button>
+      <button type="button" class="tile" data-go="staff" id="staff-tile" hidden><span class="n">12</span><h3>Staff</h3><p>Admission applications (staff only).</p><span class="arrow">→</span></button>
+    </div>
+
+    <div class="page-head" style="margin-top:72px">
+      <p class="eyebrow">Updates</p>
+      <h2 data-i18n="notices">Notices</h2>
+    </div>
+    <ul class="news">
+      <li><time data-edit="notice1-date">[Date]</time><div><strong data-edit="notice1-title">[Announcement title]</strong><span data-edit="notice1-text">[One line describing it.]</span></div></li>
+      <li><time data-edit="notice2-date">[Date]</time><div><strong data-edit="notice2-title">[Event title]</strong><span data-edit="notice2-text">[Date, place and who may attend.]</span></div></li>
+    </ul>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view wrap" id="v-about" data-view hidden>
+    <div class="banner">
+      <img src="assets/main-building.jpg" alt="The madrasa building">
+      <div class="copy">
+        <p class="eyebrow">About us</p>
+        <h1>Our history and campus</h1>
+        <p>Madrasa Islamia Arabia Altaful Uloom has taught students in Khiwai since 1947.</p>
+      </div>
+    </div>
+    <div class="split">
+      <div class="glass-card">
+        <h3>At a glance</h3>
+        <ul class="facts">
+          <li><b>Name</b><span>Madrasa Islamia Arabia Altaful Uloom</span></li>
+          <li><b>Address</b><span>Qasba Khiwai, Tehsil Sardhana, Distt. Meerut - 250344, Uttar Pradesh, India</span></li>
+          <li><b>Location</b><span>About 30 km west of Meerut, on the Meerut–Baraut road</span></li>
+          <li><b>Campus</b><span>About 10 bigha, with a large building, masjid and hostel</span></li>
+          <li><b>Founded</b><span>1367 Hijri / 1947 CE</span></li>
+          <li><b>Pattern</b><span>Follows the model of Darul Uloom Deoband and Mazahir Uloom Saharanpur</span></li>
+        </ul>
+      </div>
+      <div class="glass-card">
+        <h3>Why it was founded</h3>
+        <p data-edit="about-founding">The madrasa was set up in memory of Hazrat Maulana Siddiq Sahab, who is buried in Madina Munawwara. It was established through Sheikhul Islam Maulana Syed Hussain Ahmad Madani and Maulana Abdul Lateef Sahab, Nazim of Mazahir Uloom Saharanpur.</p>
+      </div>
+    </div>
+    <figure class="glass-card doc" style="margin-top:36px">
+      <img src="assets/history-urdu.png" alt="The madrasa’s history, in Urdu">
+      <figcaption>History of the madrasa (Urdu)</figcaption>
+    </figure>
+  </section>
+
+  <!-- COURSES -->
+  <section class="view wrap" id="v-courses" data-view hidden>
+    <div class="page-head">
+      <p class="eyebrow">Courses</p>
+      <h2>What we teach</h2>
+      <p>Students join from Primary level and move on through Qur’an, Hifz and Arabic.</p>
+    </div>
+    <div class="grid">
+      <div class="glass-card"><div class="num">01</div><h3>Primary</h3><p>Basic education for young children.</p></div>
+      <div class="glass-card"><div class="num">02</div><h3>Nazra Qur’an</h3><p>Reading the Qur’an with correct pronunciation.</p></div>
+      <div class="glass-card"><div class="num">03</div><h3>Hifz-e-Qur’an</h3><p>Memorisation of the complete Qur’an.</p></div>
+      <div class="glass-card"><div class="num">04</div><h3>Qirat</h3><p>Recitation and the methods of qirat.</p></div>
+      <div class="glass-card"><div class="num">05</div><h3>Arabic</h3><p>From Awwal (first year) to Panjum (fifth year).</p></div>
+      <div class="glass-card"><div class="num">06</div><h3>Computer</h3><p>Computer training in the madrasa’s computer section.</p></div>
+    </div>
+
+    <div class="page-head" style="margin-top:64px">
+      <p class="eyebrow">Facilities</p>
+      <h2>Campus facilities</h2>
+    </div>
+    <div class="grid">
+      <div class="glass-card"><h3>Hostel</h3><p>Darul Iqama, the boarding house for students.</p></div>
+      <div class="glass-card"><h3>Kitchen</h3><p>Meals for students from outside the town.</p></div>
+      <div class="glass-card"><h3>Library</h3><p>Kutub Khana, with books for study and reference.</p></div>
+      <div class="glass-card"><h3>Masjid</h3><p>The madrasa’s own masjid on campus.</p></div>
+      <div class="glass-card"><h3>Computer section</h3><p>Computer classes for students.</p></div>
+    </div>
+
+    <div class="page-head" style="margin-top:64px">
+      <p class="eyebrow">Daily schedule</p>
+      <h2>Timings</h2>
+      <p>Please confirm the current timings by phone before visiting.</p>
+    </div>
+    <div class="glass-card table-wrap">
+      <table>
+        <thead><tr><th>Session</th><th>Time</th><th>Days</th></tr></thead>
+        <tbody>
+          <tr><td>Morning classes</td><td><span class="ph" data-edit="timing-morning">[07:30 to 10:30]</span></td><td>[Days]</td></tr>
+          <tr><td>Afternoon classes</td><td><span class="ph" data-edit="timing-afternoon">[14:00 to 16:00]</span></td><td>[Days]</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BOOKS -->
+  <section class="view wrap" id="v-books" data-view hidden>
+    <div class="page-head">
+      <p class="eyebrow">Our books</p>
+      <h2>Read online, part by part</h2>
+      <p>Choose a book, then open the part you want to read. Each part opens as a PDF.</p>
+    </div>
+    <div class="stack">
+      <article class="glass-card book-card">
+        <div class="cover-3d"><img src="assets/covers/tazkira.jpg" alt="Cover of Tazkira, Hafiz Muhammad Haneef Sahab"></div>
+        <div>
+          <p class="tag">Biography</p>
+          <h3>Tazkira</h3>
+          <p class="urdu" style="font-size:1.3rem; color: var(--gold-soft); margin: 0 0 10px">تذکرہ حافظ محمد حنیف صاحب</p>
+          <p>A biography of Hafiz Muhammad Haneef Sahab, former head (Mohtamim) of the madrasa.</p>
+          <ul class="parts">
+            <li><a href="assets/pdf/tazkira.pdf" target="_blank" rel="noopener">Read the full book <small>PDF</small></a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="glass-card book-card">
+        <div class="cover-3d"><img src="assets/covers/shajra.jpg" alt="Cover of Shajra-e-Ashab-e-Chisht"></div>
+        <div>
+          <p class="tag">Lineage</p>
+          <h3>Shajra-e-Ashab-e-Chisht</h3>
+          <p class="urdu" style="font-size:1.3rem; color: var(--gold-soft); margin: 0 0 10px">شجرہ اصحاب چشت</p>
+          <p>The lineage of the companions of the Chishti order. The book is divided into five parts.</p>
+          <ul class="parts">
+            <li><a href="assets/pdf/shajra-1.pdf" target="_blank" rel="noopener">Part 1 <small>pp. 1 to 99</small></a></li>
+            <li><a href="assets/pdf/shajra-2.pdf" target="_blank" rel="noopener">Part 2 <small>pp. 100 to 199</small></a></li>
+            <li><a href="assets/pdf/shajra-3.pdf" target="_blank" rel="noopener">Part 3 <small>pp. 200 to 299</small></a></li>
+            <li><a href="assets/pdf/shajra-4.pdf" target="_blank" rel="noopener">Part 4 <small>pp. 300 to 399</small></a></li>
+            <li><a href="assets/pdf/shajra-5.pdf" target="_blank" rel="noopener">Part 5 <small>pp. 400 to 421</small></a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="glass-card book-card">
+        <div class="cover-3d"><img src="assets/covers/ganjina.jpg" alt="Cover of Ganjina-e-Irfan"></div>
+        <div>
+          <p class="tag">Collection</p>
+          <h3>Ganjina-e-Irfan</h3>
+          <p class="urdu" style="font-size:1.3rem; color: var(--gold-soft); margin: 0 0 10px">گنجینۂ عرفان</p>
+          <p>A collection in two parts.</p>
+          <ul class="parts">
+            <li><a href="assets/pdf/ganjina-1.pdf" target="_blank" rel="noopener">Part 1 <small>pp. 1 to 50</small></a></li>
+            <li><a href="assets/pdf/ganjina-2.pdf" target="_blank" rel="noopener">Part 2 <small>pp. 51 to 100</small></a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- DEPARTMENTS -->
+  <section class="view wrap" id="v-departments" data-view hidden>
+    <div class="page-head">
+      <p class="eyebrow">Departments</p>
+      <h2>How the madrasa is run</h2>
+      <p>The madrasa has the following departments (شعبہ جات).</p>
+    </div>
+    <ul class="depts">
+      <li><strong>Administration</strong><span class="ur">شعبہ اہتمام</span><span>Oversees all departments, teachers and staff.</span></li>
+      <li><strong>Education</strong><span class="ur">شعبہ تعلیمات</span><span>Manages the students’ academic programme.</span></li>
+      <li><strong>Accounts</strong><span class="ur">شعبہ محاسبی</span><span>Keeps the income and expenditure records.</span></li>
+      <li><strong>Nazira</strong><span class="ur">شعبہ ناظرہ</span><span>Teaches reading of the Qur’an.</span></li>
+      <li><strong>Hifz-ul-Quran</strong><span class="ur">شعبہ تحفیظ القرآن</span><span>Memorisation of the Qur’an, with daily supervision.</span></li>
+      <li><strong>Tajweed and Qiraat</strong><span class="ur">شعبہ تجوید و قرأت</span><span>Recitation with correct tajweed.</span></li>
+      <li><strong>Diniyat</strong><span class="ur">شعبہ دینیات</span><span>Religious studies.</span></li>
+      <li><strong>Farsi</strong><span class="ur">شعبہ فارسی</span><span>Persian, from the Gulistan and other books.</span></li>
+      <li><strong>Arabic</strong><span class="ur">شعبہ عربی</span><span>Arabic language and the Darul Uloom Deoband syllabus.</span></li>
+      <li><strong>Primary</strong><span class="ur">شعبہ پرائمری</span><span>Primary education, with English, Hindi and Maths up to Class 8.</span></li>
+      <li><strong>Oratory</strong><span class="ur">شعبہ خطابت</span><span>Training in speaking and public address.</span></li>
+      <li><strong>Boarding</strong><span class="ur">دار الاقامہ</span><span>Residential arrangements for students.</span></li>
+      <li><strong>Kitchen</strong><span class="ur">مطبخ</span><span>Meals for students.</span></li>
+      <li><strong>Outreach</strong><span class="ur">شعبہ تبلیغ</span><span>Invitation to Islam and religious guidance for families.</span></li>
+      <li><strong>Publications</strong><span class="ur">شعبہ نشر واشاعت</span><span>Prepares and publishes religious and educational material.</span></li>
+    </ul>
+    <figure class="glass-card doc" style="margin-top:36px">
+      <img src="assets/departments-urdu.png" alt="List of the madrasa’s departments, in Urdu">
+      <figcaption>The departments in detail (Urdu)</figcaption>
+    </figure>
+  </section>
+
+  <!-- ADMISSIONS -->
+  <section class="view wrap" id="v-admissions" data-view hidden>
+    <div class="split">
+      <div>
+        <p class="eyebrow">Admissions</p>
+        <h2>How to join</h2>
+        <ol class="steps">
+          <li><span>Fill in the online application form (link below), or collect a form from the office.</span></li>
+          <li><span>Submit the form with the required documents and a recent photograph.</span></li>
+          <li><span>Attend a short interview and recitation assessment with the student.</span></li>
+          <li><span>Receive the offer and complete the fee payment to confirm the place.</span></li>
+        </ol>
+        <div class="notice">
+          <strong>Confirm before you come</strong>
+          <p style="margin:0">Please call the madrasa to confirm admission, fees and donations before visiting.</p>
+        </div>
+      </div>
+      <div class="glass-card">
+        <h3>Online application</h3>
+        <p class="muted" style="margin-bottom:16px">Form bharkar submit kijiye. Ek baar submit karne ke baad office se bhi confirm kar lein.</p>
+        <p><a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfVMR9-zQWFVeCKosxNYYV5DSh9yNWfFsphxHv6inW1LvYcBA/viewform" target="_blank" rel="noopener">Online admission form kholein</a></p>
+        <h3 style="margin-top:22px">Application dates</h3>
+        <p class="ph" data-edit="admission-dates">[Opening date] to [closing date]</p>
+        <h3 style="margin-top:22px">Fees</h3>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><td>Admission fee (once)</td><td class="num"><span class="ph" data-edit="fee-admission">[amount]</span></td></tr>
+              <tr><td>Monthly tuition</td><td class="num"><span class="ph" data-edit="fee-tuition">[amount]</span></td></tr>
+              <tr><td>Books and materials</td><td class="num"><span class="ph" data-edit="fee-books">[amount]</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINANCE -->
+  <section class="view wrap" id="v-finance" data-view hidden>
+    <div class="page-head">
+      <p class="eyebrow">Financial report</p>
+      <h2>Income and expenditure, February 2022 to February 2023</h2>
+      <p>Figures in rupees, as published by the madrasa.</p>
+    </div>
+    <div class="glass-card table-wrap">
+      <table>
+        <thead>
+          <tr><th>Income</th><th class="num">Rs.</th><th>Expenditure</th><th class="num">Rs.</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Donations (امداد)</td><td class="num">25,24,580</td><td>Students (طلبہ)</td><td class="num">4,40,891</td></tr>
+          <tr><td>Sadaqat (صدقات)</td><td class="num">1,73,662</td><td>Repairs and construction (تعمیر)</td><td class="num">2,32,348</td></tr>
+          <tr><td>Zakat (زکوٰۃ)</td><td class="num">2,61,396</td><td>Hospitality (ضیافت)</td><td class="num">1,72,578</td></tr>
+          <tr><td>Hides of sacrifice (چرم قربانی)</td><td class="num">50,670</td><td>Salaries (مشاہرہ)</td><td class="num">20,03,112</td></tr>
+          <tr><td>Events (تقریبات)</td><td class="num">28,200</td><td>Electricity (برقیات)</td><td class="num">1,03,652</td></tr>
+          <tr><td>Sale of goods (فروختنی اشیاء)</td><td class="num">2,11,585</td><td>Miscellaneous (متفرق)</td><td class="num">2,41,325</td></tr>
+          <tr class="total"><td>Total income</td><td class="num">32,50,093</td><td>Total expenditure</td><td class="num">31,91,906</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="money">
+      <div><span>Total income</span><b>₹ 32,50,093</b></div>
+      <div><span>Total expenditure</span><b>₹ 31,91,906</b></div>
+      <div><span>Balance</span><b>₹ 58,187</b></div>
+    </div>
+    <figure class="glass-card doc" style="margin-top:36px">
+      <img src="assets/budget-2014-15.png" alt="Income and expenditure account for 2014-15">
+      <figcaption>Earlier report: income and expenditure account for 2014-15</figcaption>
+    </figure>
+  </section>
+
+  <!-- DONATE -->
+  <section class="view wrap" id="v-donate" data-view hidden>
+    <div class="split">
+      <div>
+        <p class="eyebrow">Donate</p>
+        <h2>Support the madrasa</h2>
+        <p>Donations, zakat and sadaqat help the madrasa’s students and projects. Your gifts can cover the items shown below.</p>
+        <figure class="glass-card doc" style="margin-top:24px">
+          <img src="assets/donation-items.png" alt="List of items donors can support, in Urdu">
+          <figcaption>What your donation can support (Urdu)</figcaption>
+        </figure>
+      </div>
+      <div>
+        <div class="glass-card">
+          <h3>Bank details</h3>
+          <dl class="bank">
+            <div><dt>Account name</dt><dd data-edit="bank-account-name">Madrasa Islamia Arabia Altaful Uloom Khiwai</dd></div>
+            <div><dt>Account number</dt><dd data-edit="bank-account-no">17261132000248</dd></div>
+            <div><dt>Bank</dt><dd data-edit="bank-name">Oriental Bank of Commerce</dd></div>
+            <div><dt>Branch</dt><dd data-edit="bank-branch">Khiwai</dd></div>
+            <div><dt>IFSC</dt><dd data-edit="bank-ifsc">ORBC0101726</dd></div>
+          </dl>
+        </div>
+        <figure class="glass-card doc" style="margin-top:22px">
+          <img src="assets/donation-howto.png" alt="How to send donations, in Urdu">
+          <figcaption>How to send a donation (Urdu)</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="notice">
+      <strong>Confirm by phone first</strong>
+      <p style="margin:0">Please call the madrasa to confirm donations before sending money.</p>
+    </div>
+
+    <div class="page-head" style="margin-top:64px">
+      <p class="eyebrow">Ways to give</p>
+      <h2>Zakat, Fitra and other donations</h2>
+      <p>Choose the kind of donation you wish to make. Please confirm the details with the madrasa before sending.</p>
+    </div>
+    <div class="donate-grid">
+      <div class='dcard'><span class='dn'>01</span><h3>Zakat</h3><span class='dur'>زکوٰۃ</span><p>Obligatory charity from your wealth. Send by cheque, draft or in person for a receipt.</p></div>
+      <div class='dcard'><span class='dn'>02</span><h3>Fitra</h3><span class='dur'>صدقۂ فطر</span><p>Charity given before Eid al-Fitr. Please give it in time for Eid.</p></div>
+      <div class='dcard'><span class='dn'>03</span><h3>Sadaqat</h3><span class='dur'>صدقات</span><p>Voluntary charity for the madrasa’s work.</p></div>
+      <div class='dcard'><span class='dn'>04</span><h3>Qurbani hides</h3><span class='dur'>چرم قربانی</span><p>Hides of the Eid al-Adha sacrifice, collected for the madrasa.</p></div>
+      <div class='dcard'><span class='dn'>05</span><h3>Imdad</h3><span class='dur'>امداد</span><p>General help towards the madrasa’s running costs.</p></div>
+      <div class='dcard'><span class='dn'>06</span><h3>Kafalat</h3><span class='dur'>کفالت</span><p>Sponsor an orphan or poor student’s education: ₹900 per month.</p></div>
+      <div class='dcard'><span class='dn'>07</span><h3>Books</h3><span class='dur'>کتابیں</span><p>Qur’an and other books for the library and for students.</p></div>
+      <div class='dcard'><span class='dn'>08</span><h3>Medicine</h3><span class='dur'>علاج</span><p>Medicine and treatment for orphan and poor students.</p></div>
+      <div class='dcard'><span class='dn'>09</span><h3>Clothes and blankets</h3><span class='dur'>لباس</span><p>Clothes and winter blankets for orphan and poor students.</p></div>
+      <div class='dcard'><span class='dn'>10</span><h3>Mats and carpets</h3><span class='dur'>ٹاٹ اور فرش</span><p>Mats and carpets for the classrooms.</p></div>
+      <div class='dcard'><span class='dn'>11</span><h3>Electricity and water</h3><span class='dur'>بجلی اور پانی</span><p>Electricity and water bills of the madrasa.</p></div>
+      <div class='dcard'><span class='dn'>12</span><h3>Hospitality and breakfast</h3><span class='dur'>ضیافت اور ناشتہ</span><p>Hospitality for guests and breakfast for students.</p></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="view wrap" id="v-gallery" data-view hidden>
+    <div class="page-head">
+      <p class="eyebrow">Gallery</p>
+      <h2>Photos of the campus</h2>
+    </div>
+    <div class="grid">
+      <figure class="glass-card photo">
+        <img src="assets/mosque.jpg" alt="The madrasa masjid">
+        <figcaption>The masjid</figcaption>
+      </figure>
+      <figure class="glass-card photo">
+        <img src="assets/main-building.jpg" alt="The madrasa main building">
+        <figcaption>The main building</figcaption>
+      </figure>
+      <figure class="glass-card photo">
+        <img src="assets/courtyard.jpg" alt="The madrasa courtyard and arches">
+        <figcaption>The courtyard and arches</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="view wrap" id="v-videos" data-view hidden>
+    <div class="page-head">
+      <p class="eyebrow">Videos</p>
+      <h2>Watch on YouTube</h2>
+      <p>Each video opens on YouTube in a new tab.</p>
+    </div>
+    <div class="grid">
+      <a class="glass-card card-link" href="https://www.youtube.com/watch?v=Eyagpx-TT60" target="_blank" rel="noopener"><p class="tag">Video 1</p><h3>Watch on YouTube</h3><span class="go">Open →</span></a>
+      <a class="glass-card card-link" href="https://www.youtube.com/watch?v=59_LqdHxnC4" target="_blank" rel="noopener"><p class="tag">Video 2</p><h3>Watch on YouTube</h3><span class="go">Open →</span></a>
+      <a class="glass-card card-link" href="https://www.youtube.com/watch?v=4w56btB6hpA" target="_blank" rel="noopener"><p class="tag">Video 3</p><h3>Watch on YouTube</h3><span class="go">Open →</span></a>
+      <a class="glass-card card-link" href="https://www.youtube.com/watch?v=GEfRptzovtE" target="_blank" rel="noopener"><p class="tag">Video 4</p><h3>Watch on YouTube</h3><span class="go">Open →</span></a>
+      <a class="glass-card card-link" href="https://www.youtube.com/watch?v=LS8MYlzDPiE" target="_blank" rel="noopener"><p class="tag">Video 5</p><h3>Watch on YouTube</h3><span class="go">Open →</span></a>
+      <a class="glass-card card-link" href="https://www.youtube.com/watch?v=K7uPd2g53kU" target="_blank" rel="noopener"><p class="tag">Video 6</p><h3>Watch on YouTube</h3><span class="go">Open →</span></a>
+      <a class="glass-card card-link" href="https://www.youtube.com/watch?v=GvM3Y9t_H-A" target="_blank" rel="noopener"><p class="tag">Video 7</p><h3>Watch on YouTube</h3><span class="go">Open →</span></a>
+      <a class="glass-card card-link" href="https://www.youtube.com/watch?v=FzA4VhVU3E4" target="_blank" rel="noopener"><p class="tag">Video 8</p><h3>Watch on YouTube</h3><span class="go">Open →</span></a>
+      <a class="glass-card card-link" href="https://www.youtube.com/watch?v=z5nLKXjNnSs" target="_blank" rel="noopener"><p class="tag">Video 9</p><h3>Watch on YouTube</h3><span class="go">Open →</span></a>
+      <a class="glass-card card-link" href="https://www.youtube.com/watch?v=mK2q5XKjNnQ" target="_blank" rel="noopener"><p class="tag">Video 10</p><h3>Watch on YouTube</h3><span class="go">Open →</span></a>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section class="view wrap" id="v-certificates" data-view hidden>
+    <div class="page-head">
+      <p class="eyebrow">Certificates</p>
+      <h2>Certificates and recognition</h2>
+      <p>Official certificates of the madrasa. Select an image to open it at full size.</p>
+    </div>
+    <div class="grid">
+      <figure class="glass-card cert">
+        <a href="assets/cert-hifz.jpg" target="_blank" rel="noopener"><img src="assets/cert-hifz.jpg" alt="Hifz-ul-Quran certificate form"></a>
+        <figcaption><h3>Hifz-ul-Quran certificate</h3></figcaption>
+      </figure>
+      <figure class="glass-card cert">
+        <a href="assets/cert-affiliation.jpg" target="_blank" rel="noopener"><img src="assets/cert-affiliation.jpg" alt="Affiliation certificate from Rabta-ul-Madaris, Darul Uloom Deoband"></a>
+        <figcaption><h3>Affiliation certificate (Rabta-ul-Madaris, Darul Uloom Deoband)</h3></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="view wrap" id="v-contact" data-view hidden>
+    <div class="split">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Get in touch</h2>
+        <p>Please call ahead to meet a teacher or to confirm admission and donations.</p>
+      </div>
+      <address class="glass-card">
+        <p><strong>Madrasa Islamia Arabia Altaful Uloom</strong></p>
+        <p data-edit="contact-address">Qasba Khiwai, Tehsil Sardhana, Distt. Meerut - 250344, Uttar Pradesh, India</p>
+        <p data-edit="contact-mohtamim">Mohtamim / Principal, Hazrat Maulana Muhammad Zakir Qasmi: +91-9997157052, +91-9639919194</p>
+        <p data-edit="contact-mustafa">Sadar Mudarris, Hazrat Maulana Muhammad Mustafa: +91-9410453518</p>
+        <p data-edit="contact-nazim">Nazim, Hazrat Hafiz Babuddeen: +91-9927736371</p>
+        <p data-edit="contact-email">Email: info@madrasaaltafululoom.in</p>
+        <p data-edit="contact-website">Website: www.madrasaaltafululoom.in</p>
+        <p style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px"><a class="btn primary" href="tel:+919997157052">Call Director</a><a class="btn wa" href="https://wa.me/919639919194" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn glass" data-copy="info@madrasaaltafululoom.in">Copy email</button></p>
+      </address>
+    </div>
+  </section>
+
+  <!-- STAFF (shown only to signed-in staff) -->
+  <section class="view wrap" id="v-staff" data-view hidden>
+    <div class="page-head">
+      <p class="eyebrow">Staff</p>
+      <h2>Admission applications</h2>
+      <p>Add applications received at the office, and update their status. Only signed-in staff can see this section.</p>
+    </div>
+    <div class="split">
+      <form id="adm-form" class="glass-card form" novalidate>
+        <h3>New application</h3>
+        <div class="row-inputs">
+          <label>Student name <input name="student" required></label>
+          <label>Father’s name <input name="father" required></label>
+        </div>
+        <div class="row-inputs">
+          <label>Date of birth <input name="dob" type="date"></label>
+          <label>Phone <input name="phone" type="tel" required></label>
+        </div>
+        <label>Class applying for
+          <select name="class">
+            <option>Primary</option>
+            <option>Nazra Qur’an</option>
+            <option>Hifz-e-Qur’an</option>
+            <option>Qirat</option>
+            <option>Arabic Awwal</option>
+            <option>Arabic Doyam</option>
+            <option>Arabic Soyam</option>
+            <option>Arabic Chaharum</option>
+            <option>Arabic Panjum</option>
+            <option>Computer</option>
+          </select>
+        </label>
+        <label>Address <textarea name="address" rows="2"></textarea></label>
+        <label>Previous education <input name="previous"></label>
+        <div><button class="btn primary" type="submit">Save application</button></div>
+        <p id="adm-msg" class="msg muted" role="status"></p>
+      </form>
+      <div class="glass-card table-wrap">
+        <table>
+          <thead><tr><th>Student</th><th>Father</th><th>Class</th><th>Phone</th><th>Received</th><th>Status</th><th>Notes</th></tr></thead>
+          <tbody id="adm-body"></tbody>
+        </table>
+        <p id="adm-empty" class="muted" hidden>No applications yet.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Director: +91-9997157052 · Mohtamim: +91-9639919194 · Email: info@madrasaaltafululoom.in</p>
+    <p>Madrasa Islamia Arabia Altaful Uloom, Khiwai, Tehsil Sardhana, Meerut · © <span class='ph'>[Year]</span></p>
+  </div>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/919639919194" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+<dialog id="folder" class="folder" aria-label="Donation folder"><button type="button" class="close" data-close-folder aria-label="Close folder">×</button><div id="folder-body"></div></dialog>
+
+<button type="button" id="ai-open" class="ai-fab" hidden>Ask the assistant</button>
+<div id="ai-panel" class="ai-panel" hidden role="dialog" aria-label="Madrasa assistant">
+  <div class="ai-head"><strong>Madrasa assistant</strong><button type="button" id="ai-close" class="close" style="width:34px;height:34px;font-size:1.2rem;margin:0" aria-label="Close assistant">×</button></div>
+  <div id="ai-log" class="ai-log" aria-live="polite"></div>
+  <form id="ai-form" class="ai-form"><input id="ai-input" placeholder="Courses, admission, donations..." autocomplete="off" aria-label="Your question"><button type="button" id="ai-mic" class="ai-mic" aria-label="Speak your question" aria-pressed="false" title="Bol kar poochhein">&#127908;</button><button class="btn primary" type="submit" style="padding:10px 16px">Ask</button></form>
+  <p class="muted" style="font-size:.8rem; margin:0">Answers are general. Please confirm with the madrasa by phone.</p>
+</div>
+
+<div id="admin-bar" hidden>
+  <span id="admin-status">Editor</span>
+  <button type="button" class="btn primary" id="edit-toggle">Edit website</button>
+</div>
+
+<script>
+/* Sections: show one view at a time, by its tile, a button or a #name in the address. */
+const VIEWS = ["home","about","courses","books","departments","admissions","finance","donate","gallery","videos","certificates","contact","staff"];
+const ORDER = ["about","courses","books","departments","admissions","finance","donate","gallery","videos","certificates","contact"];
+const TITLES = { home:"Home", about:"About us", courses:"Courses", books:"Books", departments:"Departments", admissions:"Admissions", finance:"Finance", donate:"Donate", gallery:"Gallery", videos:"Videos", certificates:"Certificates", contact:"Contact", staff:"Staff" };
+
+function showView(name) {
+  const id = VIEWS.includes(name) ? name : "home";
+  document.querySelectorAll("[data-view]").forEach(v => { v.hidden = v.id !== "v-" + id; });
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-go]");
+  if (!b) return;
+  e.preventDefault();
+  if (location.hash.slice(1) === b.dataset.go) showView(b.dataset.go);
+  else location.hash = b.dataset.go;
+});
+window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
+
+/* Each page gets its own row of 3D tiles at the bottom: back home, and the next section. */
+document.querySelectorAll("[data-view]").forEach(v => {
+  const id = v.id.slice(2);
+  if (id === "home") return;
+  const i = ORDER.indexOf(id);
+  const next = i >= 0 && i < ORDER.length - 1 ? ORDER[i + 1] : "home";
+  const row = document.createElement("div");
+  row.className = "next-row";
+  const back = document.createElement("button");
+  back.type = "button"; back.className = "tile"; back.dataset.go = "home";
+  const bn = document.createElement("span"); bn.className = "n"; bn.textContent = "←";
+  const bh = document.createElement("h3"); bh.textContent = "Back to home";
+  const bp = document.createElement("p"); bp.textContent = "Return to the start page.";
+  back.append(bn, bh, bp);
+  const fwd = document.createElement("button");
+  fwd.type = "button"; fwd.className = "tile"; fwd.dataset.go = next;
+  const fn = document.createElement("span"); fn.className = "n"; fn.textContent = "→";
+  const fh = document.createElement("h3"); fh.textContent = next === "home" ? "Home" : "Next: " + TITLES[next];
+  const fp = document.createElement("p"); fp.textContent = next === "home" ? "Return to the start page." : "Continue to the next section.";
+  fwd.append(fn, fh, fp);
+  row.append(back, fwd);
+  v.appendChild(row);
+});
+showView(location.hash.slice(1) || "home");
+
+/* Gentle 3D tilt over the home stage. Skipped for reduced motion. */
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const stage = document.querySelector(".stage");
+  if (!stage) return;
+  stage.addEventListener("pointermove", (e) => {
+    const r = stage.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    stage.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`;
+  });
+  stage.addEventListener("pointerleave", () => { stage.style.transform = ""; });
+})();
+
+/* Shared data. Runs only inside claude.ai, where the editor and staff features live. On a plain web host the public site works as written. */
+(async function () {
+  const C = window.claude;
+  let db = null, user = null;
+  try { db = C && C.use ? await C.use("db") : null; } catch (e) { db = null; }
+  try { user = C && C.use ? await C.use("user") : null; } catch (e) { user = null; }
+  if (!db) return;
+
+  /* 1. Apply the saved website text. */
+  try {
+    const snap = await db.collection("content").get();
+    snap.docs.forEach(d => {
+      const v = d.data();
+      const el = document.querySelector('[data-edit="' + d.id + '"]');
+      if (el && v && typeof v.value === "string" && v.value.trim()) el.textContent = v.value;
+    });
+  } catch (e) { /* show the built-in text */ }
+
+  /* 2. Staff: the Staff tile appears only if the viewer can read applications. */
+  let staffOk = false;
+  try { await db.collection("admissions").get(); staffOk = true; } catch (e) { staffOk = false; }
+  if (staffOk) {
+    document.getElementById("staff-tile").hidden = false;
+    setupStaff(db);
+  }
+
+  /* 3. Editor: only admins see the edit bar. */
+  let canEdit = false;
+  try { canEdit = !!(user && (await user.canEdit())); } catch (e) { canEdit = false; }
+  if (canEdit) setupEditor(db);
+})();
+
+function setupEditor(db) {
+  const bar = document.getElementById("admin-bar");
+  const btn = document.getElementById("edit-toggle");
+  const status = document.getElementById("admin-status");
+  bar.hidden = false;
+  let on = false;
+  const msg = (t) => { status.textContent = t; };
+  btn.addEventListener("click", () => {
+    on = !on;
+    document.body.classList.toggle("editing", on);
+    btn.textContent = on ? "Stop editing" : "Edit website";
+    msg(on ? "Click any dashed text to change it. Saves when you leave it." : "Editor");
+    document.querySelectorAll("[data-edit]").forEach(el => {
+      if (on) el.setAttribute("contenteditable", "true"); else el.removeAttribute("contenteditable");
+    });
+  });
+  document.querySelectorAll("[data-edit]").forEach(el => {
+    el.addEventListener("blur", async () => {
+      if (!document.body.classList.contains("editing")) return;
+      const value = el.textContent.trim();
+      try {
+        await db.doc("content/" + el.dataset.edit).set({ value });
+        el.classList.add("saved");
+        setTimeout(() => el.classList.remove("saved"), 900);
+        msg("Saved.");
+      } catch (e) {
+        msg("Could not save. Check that you have editor access.");
+      }
+    });
+  });
+}
+
+function setupStaff(db) {
+  const form = document.getElementById("adm-form");
+  const msg = document.getElementById("adm-msg");
+  const body = document.getElementById("adm-body");
+  const empty = document.getElementById("adm-empty");
+  const STATUSES = ["new", "waiting", "accepted", "rejected"];
+
+  async function load() {
+    try {
+      const snap = await db.collection("admissions").get();
+      const rows = snap.docs.map(d => Object.assign({ id: d.id }, d.data()))
+        .sort((a, b) => String(b.created || "").localeCompare(String(a.created || "")));
+      body.textContent = "";
+      empty.hidden = rows.length > 0;
+      rows.forEach(r => body.appendChild(row(r)));
+    } catch (e) {
+      msg.textContent = "Could not load applications.";
+    }
+  }
+
+  function cell(text) {
+    const td = document.createElement("td");
+    td.textContent = text || "";
+    return td;
+  }
+
+  function row(r) {
+    const tr = document.createElement("tr");
+    tr.appendChild(cell(r.student));
+    tr.appendChild(cell(r.father));
+    tr.appendChild(cell(r.class));
+    tr.appendChild(cell(r.phone));
+    tr.appendChild(cell(r.created ? new Date(r.created).toLocaleDateString("en-IN") : ""));
+
+    const tdStatus = document.createElement("td");
+    const sel = document.createElement("select");
+    sel.className = "status";
+    STATUSES.forEach(s => {
+      const o = document.createElement("option");
+      o.value = s; o.textContent = s;
+      if (s === (r.status || "new")) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change", async () => {
+      try { await db.doc("admissions/" + r.id).update({ status: sel.value }); msg.textContent = "Status updated."; }
+      catch (e) { msg.textContent = "Could not update status."; }
+    });
+    tdStatus.appendChild(sel);
+    tr.appendChild(tdStatus);
+
+    const tdNotes = document.createElement("td");
+    const inp = document.createElement("input");
+    inp.className = "notes"; inp.type = "text"; inp.value = r.notes || "";
+    inp.setAttribute("aria-label", "Notes for " + (r.student || "applicant"));
+    inp.addEventListener("change", async () => {
+      try { await db.doc("admissions/" + r.id).update({ notes: inp.value.trim() }); msg.textContent = "Notes saved."; }
+      catch (e) { msg.textContent = "Could not save notes."; }
+    });
+    tdNotes.appendChild(inp);
+    tr.appendChild(tdNotes);
+    return tr;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const student = String(fd.get("student") || "").trim();
+    const father = String(fd.get("father") || "").trim();
+    const phone = String(fd.get("phone") || "").trim();
+    if (!student || !father || !phone) { msg.textContent = "Student name, father’s name and phone are required."; return; }
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const rec = {};
+    for (const [k, v] of fd.entries()) rec[k] = String(v).trim();
+    rec.status = "new";
+    rec.notes = "";
+    rec.created = new Date().toISOString();
+    try {
+      await db.doc("admissions/" + id).set(rec);
+      form.reset();
+      msg.textContent = "Application saved.";
+      load();
+    } catch (err) {
+      msg.textContent = "Could not save the application. Check your staff access.";
+    }
+  });
+
+  load();
+}
+
+/* Home slideshow: automatic, with buttons, dots and arrow keys. Pauses on hover. */
+(function () {
+  const box = document.querySelector("[data-slides]");
+  if (!box) return;
+  const slides = [...box.querySelectorAll(".slide")];
+  const dots = [...box.querySelectorAll(".dots button")];
+  let i = 0, timer = null;
+  function go(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle("is-active", k === i));
+    dots.forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
+  }
+  function stop() { clearInterval(timer); }
+  function start() {
+    stop();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => go(i + 1), 5000);
+  }
+  box.querySelector(".prev").addEventListener("click", () => { go(i - 1); start(); });
+  box.querySelector(".next").addEventListener("click", () => { go(i + 1); start(); });
+  dots.forEach((d, k) => d.addEventListener("click", () => { go(k); start(); }));
+  box.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { go(i - 1); start(); }
+    if (e.key === "ArrowRight") { go(i + 1); start(); }
+  });
+  box.addEventListener("mouseenter", stop);
+  box.addEventListener("mouseleave", start);
+  go(0);
+  start();
+})();
+
+/* Donation folders: each donation card opens its own folder. */
+(function () {
+  const folder = document.getElementById("folder");
+  const body = document.getElementById("folder-body");
+  if (!folder || !body) return;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  function open(card) {
+    const title = (card.querySelector("h3") || {}).textContent || "";
+    const ur = (card.querySelector(".dur") || {}).textContent || "";
+    const desc = (card.querySelector("p") || {}).textContent || "";
+    body.textContent = "";
+    const wrap = el("div", "fbody");
+    const urdu = el("p", "urdu", ur); urdu.style.fontSize = "1.3rem"; urdu.style.color = "var(--gold-soft)";
+    wrap.append(el("p", "eyebrow", "Donation folder"), el("h2", null, title), urdu, el("p", null, desc));
+    wrap.append(el("h3", null, "How to give"));
+    const steps = el("ol");
+    [
+      "Confirm the donation by phone first: +91-9997157052 or +91-9639919194.",
+      "Send by money order, draft or cheque payable to 'Madrasa Islamia Arabia Altaful Uloom Khiwai'.",
+      "Or hand it over at the madrasa and get a receipt on the spot.",
+      "Receipts are sent after the money is received."
+    ].forEach(s => steps.appendChild(el("li", null, s)));
+    wrap.append(steps);
+    wrap.append(el("h3", null, "Bank details"));
+    const dl = el("dl", "bank");
+    [["Account name", "Madrasa Islamia Arabia Altaful Uloom Khiwai"], ["Account number", "17261132000248"], ["Bank", "Oriental Bank of Commerce"], ["Branch", "Khiwai"], ["IFSC", "ORBC0101726"]].forEach(([k, v]) => {
+      const row = el("div"); row.append(el("dt", null, k), el("dd", null, v)); dl.appendChild(row);
+    });
+    wrap.append(dl);
+    if (!document.getElementById("ai-open").hidden) {
+      const ask = el("button", "btn glass", "Ask the assistant about this");
+      ask.type = "button"; ask.style.marginTop = "18px";
+      ask.addEventListener("click", () => { folder.close(); window.askAssistant && window.askAssistant("How do I donate for " + title + "?"); });
+      wrap.append(ask);
+    }
+    body.appendChild(wrap);
+    folder.showModal();
+  }
+  document.querySelectorAll(".dcard").forEach(card => {
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.addEventListener("click", () => open(card));
+    card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(card); } });
+  });
+  folder.querySelector("[data-close-folder]").addEventListener("click", () => folder.close());
+  folder.addEventListener("click", e => { if (e.target === folder) folder.close(); });
+})();
+
+/* Madrasa assistant: answers from the facts on this page, using Claude. Shown only inside claude.ai, where the viewer may use it. */
+(function () {
+  const FACTS = [
+    "You are the website assistant for Madrasa Islamia Arabia Altaful Uloom, Qasba Khiwai, Tehsil Sardhana, Distt. Meerut 250344, Uttar Pradesh, India.",
+    "Reply in the same language the visitor uses (English, Urdu or Hindi). Keep answers short and friendly.",
+    "Use only the facts below. If something is not listed (fees, admission dates, timings, exam dates), say it is not published yet and ask the visitor to call. Never invent numbers.",
+    "For religious rulings (how to calculate zakat or fitra, or whether a donation is valid), say they should ask a qualified mufti or scholar, or the madrasa.",
+    "Founded 1367 Hijri / 1947 CE, in memory of Hazrat Maulana Siddiq Sahab. About 30 km west of Meerut on the Meerut-Baraut road. Campus of about 10 bigha with a large building, masjid and hostel.",
+    "Courses: Primary; Nazra Qur'an; Hifz-e-Qur'an; Qirat; Arabic from Awwal to Panjum; Computer.",
+    "Facilities: hostel (Darul Iqama); kitchen for students from outside the town; library (Kutub Khana); masjid; computer section.",
+    "Departments: Administration, Education, Accounts, Nazira, Hifz-ul-Quran, Tajweed and Qiraat, Diniyat, Farsi, Arabic, Primary, Oratory, Boarding, Kitchen, Outreach (Tabligh), Publications.",
+    "Admissions: fill the application form (online link on the Admissions page) or collect a form from the office; submit documents and a recent photograph; attend a short interview and recitation assessment; the offer letter and fee payment confirm the place. Dates and fees are not published yet, so ask the visitor to call.",
+    "Donation types: Zakat; Fitra; Sadaqat; Qurbani hides; Imdad (general help); Kafalat (sponsor a student, Rs 900 per month); books; medicine; clothes and blankets; mats and carpets; electricity and water bills; hospitality and breakfast.",
+    "How to donate: confirm by phone first. Send by money order, draft or cheque payable to 'Madrasa Islamia Arabia Altaful Uloom Khiwai', or hand it over at the madrasa for a receipt. Receipts are sent after the money is received.",
+    "Bank: account name Madrasa Islamia Arabia Altaful Uloom Khiwai; account no. 17261132000248; Oriental Bank of Commerce, Khiwai branch; IFSC ORBC0101726.",
+    "Contacts: Director / Mohtamim Hazrat Maulana Muhammad Zakir Qasmi +91-9997157052 and +91-9639919194; Sadar Mudarris Hazrat Maulana Muhammad Mustafa +91-9410453518; Nazim Hazrat Hafiz Babuddeen +91-9927736371; info@madrasaaltafululoom.in; www.madrasaaltafululoom.in.",
+    "Finance, February 2022 to February 2023: income Rs 32,50,093; expenditure Rs 31,91,906; balance Rs 58,187."
+  ].join("\n");
+
+  const fab = document.getElementById("ai-open");
+  const panel = document.getElementById("ai-panel");
+  const log = document.getElementById("ai-log");
+  const form = document.getElementById("ai-form");
+  const input = document.getElementById("ai-input");
+  let ask = null, busy = false;
+  const chat = [];
+
+  (async () => {
+    try {
+      const C = window.claude;
+      const s = C && C.use ? await C.use("sample") : null;
+      if (s) { ask = s; fab.hidden = false; }
+    } catch (e) { /* no assistant */ }
+  })();
+
+  function add(who, text) {
+    const d = document.createElement("div");
+    d.className = "bubble " + (who === "me" ? "me" : "bot");
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+
+  fab.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) {
+      input.focus();
+      if (!log.childElementCount) add("bot", "Assalamu alaikum. Ask me about courses, admission, donations or contact details.");
+    }
+  });
+  document.getElementById("ai-close").addEventListener("click", () => { panel.hidden = true; });
+
+  window.askAssistant = (q) => { panel.hidden = false; input.value = q; form.requestSubmit(); };
+
+  /* Voice input: speak the question. Uses the browser's speech recognition where it is supported. */
+  const micBtn = document.getElementById("ai-mic");
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (micBtn && SR) {
+    const rec = new SR();
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    let listening = false;
+    const setMic = (on) => { listening = on; micBtn.setAttribute("aria-pressed", String(on)); };
+    rec.onresult = (e) => { input.value = e.results[0][0].transcript; setMic(false); input.focus(); };
+    rec.onend = () => setMic(false);
+    rec.onerror = () => setMic(false);
+    micBtn.addEventListener("click", () => {
+      if (listening) { rec.stop(); return; }
+      const l = document.documentElement.lang;
+      rec.lang = l === "hi" ? "hi-IN" : l === "ur" ? "ur-PK" : "en-IN";
+      try { rec.start(); setMic(true); } catch (err) { setMic(false); }
+    });
+  } else if (micBtn) {
+    micBtn.hidden = true;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q || busy || !ask) return;
+    busy = true;
+    input.value = "";
+    add("me", q);
+    const pending = add("bot", "...");
+    const prompt = FACTS + "\n\nConversation so far:\n" +
+      chat.slice(-8).map(m => (m.role === "user" ? "Visitor: " : "Assistant: ") + m.content).join("\n") +
+      "\n\nVisitor: " + q + "\n\nAssistant:";
+    try {
+      const r = await ask(prompt, { modelTier: "default" });
+      const text = ((r && r.text) || "").trim() || "Sorry, I could not answer that. Please call the madrasa.";
+      pending.textContent = text;
+      chat.push({ role: "user", content: q }, { role: "assistant", content: text });
+    } catch (err) {
+      if (err && err.code === "not_granted") { fab.hidden = true; panel.hidden = true; }
+      pending.textContent = err && err.code === "rate_limited"
+        ? "Too many questions right now. Please try again in a little while."
+        : "The assistant could not answer. Please call the madrasa.";
+    }
+    busy = false;
+  });
+})();
+
+/* Copy buttons */
+document.querySelectorAll("[data-copy]").forEach(b => {
+  b.addEventListener("click", async () => {
+    const label = b.textContent;
+    try {
+      await navigator.clipboard.writeText(b.dataset.copy);
+      b.textContent = "Copied";
+    } catch (e) {
+      b.textContent = "Copy not allowed";
+    }
+    setTimeout(() => { b.textContent = label; }, 1600);
+  });
+});
+
+/* Language: English, Hindi or Urdu. Urdu switches the page to right-to-left. */
+const I18N = {
+  en: { home: "Home", explore: "Explore", choose: "Choose a section", notices: "Notices", call: "Call for Admission", whatsapp: "WhatsApp", courses_btn: "View courses", donate_btn: "Donate", t_about: "About us", t_courses: "Courses", t_books: "Books", t_departments: "Departments", t_admissions: "Admissions", t_finance: "Finance", t_donate: "Donate", t_gallery: "Gallery", t_videos: "Videos", t_certificates: "Certificates", t_contact: "Contact", t_staff: "Staff" },
+  hi: { home: "होम", explore: "खोजें", choose: "कोई भाग चुनें", notices: "सूचनाएँ", call: "प्रवेश के लिए कॉल करें", whatsapp: "व्हाट्सऐप", courses_btn: "पाठ्यक्रम देखें", donate_btn: "दान करें", t_about: "हमारे बारे में", t_courses: "पाठ्यक्रम", t_books: "पुस्तकें", t_departments: "विभाग", t_admissions: "प्रवेश", t_finance: "वित्त", t_donate: "दान", t_gallery: "गैलरी", t_videos: "वीडियो", t_certificates: "प्रमाणपत्र", t_contact: "संपर्क", t_staff: "स्टाफ" },
+  ur: { home: "ہوم", explore: "دریافت کریں", choose: "سیکشن منتخب کریں", notices: "اعلانات", call: "داخلے کے لیے کال کریں", whatsapp: "واٹس ایپ", courses_btn: "کورسز دیکھیں", donate_btn: "عطیہ کریں", t_about: "ہمارے بارے میں", t_courses: "کورسز", t_books: "کتابیں", t_departments: "شعبہ جات", t_admissions: "داخلہ", t_finance: "مالیات", t_donate: "عطیات", t_gallery: "گیلری", t_videos: "ویڈیوز", t_certificates: "سرٹیفکیٹس", t_contact: "رابطہ", t_staff: "عملہ" }
+};
+function applyLang(l) {
+  const D = I18N[l] ? I18N[l] : I18N.en;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "ur" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => { const v = D[el.dataset.i18n]; if (v) el.textContent = v; });
+  document.querySelectorAll("[data-go] h3").forEach(h => {
+    const v = D["t_" + h.closest("[data-go]").dataset.go];
+    if (v) h.textContent = v;
+  });
+  document.querySelectorAll(".lang-btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  try { localStorage.setItem("madrasa-lang", l); } catch (e) { /* not saved */ }
+}
+document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+let savedLang = "en";
+try { savedLang = localStorage.getItem("madrasa-lang") || "en"; } catch (e) { /* default */ }
+applyLang(savedLang);
+</script>
+
+</body>
+</html>
